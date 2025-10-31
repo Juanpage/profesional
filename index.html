@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visiting World — Explora el Mundo</title>
+
+  <!-- Fuentes y estilos -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-wrap">
+      <div class="logo"><i class="fa-solid fa-globe"></i> Visiting World</div>
+      <nav class="nav-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#destinos">Destinos</a>
+        <a href="#promos">Promociones</a>
+        <a href="#contacto">Contáctanos</a>
+        <button class="btn-sm" id="btnCotizarTop"><i class="fa-solid fa-paper-plane"></i> Cotizar</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="inicio" class="hero">
+    <video autoplay muted loop playsinline>
+      <source src="assets/video/hero.mp4" type="video/mp4">
+    </video>
+    <div class="hero-content">
+      <h1>Explora el mundo con Visiting World</h1>
+      <p>Viaja, descubre y vive experiencias únicas con nuestros destinos internacionales.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#destinos"><i class="fa-solid fa-compass"></i> Explorar destinos</a>
+        <button class="btn btn-ghost" id="btnCotizarHero"><i class="fa-solid fa-bolt"></i> Cotización directa</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESTINOS -->
+  <section id="destinos" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Destinos por región y país</h2>
+        <p class="muted">Selecciona tu región favorita y conoce los destinos disponibles.</p>
+      </div>
+      <div class="filters">
+        <select class="select" id="regionFilter"><option value="all">Todas las regiones</option></select>
+        <input class="input" id="countrySearch" placeholder="Buscar país o ciudad...">
+      </div>
+      <div id="destinosContainer"></div>
+    </div>
+  </section>
+
+  <!-- PROMOCIONES -->
+  <section id="promos" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Promociones destacadas</h2>
+        <p class="muted">Aprovecha las mejores ofertas para tus próximas vacaciones.</p>
+      </div>
+      <div class="swiper">
+        <div class="swiper-wrapper" id="promoSlides"></div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="section">
+    <div class="container contact">
+      <div>
+        <h2>Contáctanos</h2>
+        <p class="muted">¿Listo para tu próximo viaje? Escríbenos y te responderemos de inmediato.</p>
+        <form id="contactForm" novalidate>
+          <div class="row">
+            <input class="input" id="name" placeholder="Nombre" required>
+            <input class="input" id="email" type="email" placeholder="Correo electrónico" required>
+          </div>
+          <input class="input" id="subject" placeholder="Asunto / Destino">
+          <textarea class="input" id="message" rows="5" placeholder="Mensaje" required></textarea>
+          <div class="row">
+            <button class="btn btn-primary" type="submit"><i class="fa-solid fa-paper-plane"></i> Enviar mensaje</button>
+            <span id="contactFeedback" class="muted"></span>
+          </div>
+        </form>
+      </div>
+      <aside>
+        <h3 class="country-title"><span class="flag">📞</span> Atención rápida</h3>
+        <p class="muted">Contáctanos en redes sociales o WhatsApp y obtén respuesta inmediata.</p>
+        <div class="row">
+          <a class="btn btn-outline" href="#"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+          <a class="btn btn-outline" href="#"><i class="fa-brands fa-instagram"></i> Instagram</a>
+          <a class="btn btn-outline" href="#"><i class="fa-brands fa-facebook"></i> Facebook</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer">
+      <p>© <span id="year"></span> Visiting World — Todos los derechos reservados</p>
+      <div class="socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-x-twitter"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODALES -->
+  <div class="modal" id="modalDetalles" aria-hidden="true">
+    <div class="modal-card">
+      <button class="close-x" data-close="modalDetalles"><i class="fa-solid fa-xmark"></i></button>
+      <img class="modal-media" id="detalleImg" />
+      <div class="modal-body">
+        <h3 id="detalleTitulo"></h3>
+        <p class="muted" id="detalleDescripcion"></p>
+        <div class="modal-actions">
+          <a class="btn btn-outline" id="detallePDF" target="_blank"><i class="fa-regular fa-file-pdf"></i> Ver PDF</a>
+          <button class="btn btn-primary" id="detalleCotizar"><i class="fa-solid fa-bolt"></i> Pedir cotización</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modalCotizar" aria-hidden="true">
+    <div class="modal-card" style="max-width:560px">
+      <button class="close-x" data-close="modalCotizar"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-body">
+        <h3>Solicitud de cotización</h3>
+        <p class="muted" id="cotizarDestinoLbl"></p>
+        <form id="quoteForm">
+          <input class="input" id="qNombre" placeholder="Nombre" required>
+          <input class="input" id="qEmail" type="email" placeholder="Correo" required>
+          <input class="input" id="qDestino" placeholder="Destino" required>
+          <div class="row">
+            <input class="input" id="qFecha" type="date">
+            <input class="input" id="qPersonas" type="number" min="1" value="2">
+          </div>
+          <textarea class="input" id="qNotas" rows="3" placeholder="Preferencias"></textarea>
+          <div class="row">
+            <button class="btn btn-primary" type="submit"><i class="fa-solid fa-paper-plane"></i> Enviar</button>
+            <span id="quoteFeedback" class="muted"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTÓN ARRIBA -->
+  <button class="to-top" id="toTop"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
